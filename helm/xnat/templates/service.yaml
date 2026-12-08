@@ -18,7 +18,7 @@ spec:
       name: metrics
     {{- end }}
   selector:
-    {{- include "xnat.selectorLabels" . | nindent 4 }}
+    {{- include "xnat.podSelectorLabels" . | nindent 4 }}
   sessionAffinity: "ClientIP"
 {{ if (eq .Values.service.type "ClusterIP") }}
 ---
@@ -37,7 +37,7 @@ spec:
       protocol: TCP
       name: http
   selector:
-    {{- include "xnat.selectorLabels" . | nindent 4 }}
+    {{- include "xnat.podSelectorLabels" . | nindent 4 }}
   sessionAffinity: "ClientIP"
 {{- end }}
 {{- if .Values.dicom_scp.recievers }}
@@ -70,6 +70,6 @@ spec:
       {{- end }}
     {{- end }}
   selector:
-    {{- include "xnat.selectorLabels" . | nindent 4 }}
+    {{- include "xnat.podSelectorLabels" . | nindent 4 }}
   sessionAffinity: "ClientIP"
 {{- end }}

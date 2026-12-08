@@ -165,6 +165,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Upgrade notes
 
+### Services and the PDB no longer select the mailpit sink
+
+They now also match `app: <name>`, which only the XNAT pods carry; the upgrade
+restarts nothing. Add `app` to your own selectors for the XNAT pods, such as a
+pod anti-affinity term.
+
 ### Redis removed, Postfix relay and PostgreSQL updated
 
 - The `redis` subchart is gone. XNAT never used it: no template passed a Redis address to XNAT, and its Bitnami image is no longer on Docker Hub. A release that set `redis.enabled: true` loses those Redis resources on its next `helm upgrade`. If you wired up Redis yourself, install it as its own release first.

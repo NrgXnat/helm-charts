@@ -61,6 +61,15 @@ app: {{ include "xnat.name" . }}
 {{- end }}
 
 {{/*
+XNAT pod selector labels. selectorLabels alone also match the mailpit pods;
+only the StatefulSet's pods have `app`.
+*/}}
+{{- define "xnat.podSelectorLabels" -}}
+{{ include "xnat.selectorLabels" . }}
+app: {{ include "xnat.name" . }}
+{{- end }}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "xnat.serviceAccountName" -}}
