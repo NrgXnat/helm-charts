@@ -167,13 +167,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Services and the PDB no longer select the mailpit sink
 
-The mailpit sink's pods carry the chart's `app.kubernetes.io/name` and
-`app.kubernetes.io/instance` labels, so with `mailpit.enabled: true` the XNAT,
-headless and DICOM SCP Services sent part of their traffic to mailpit, and the
-PodDisruptionBudget counted it. Those selectors now also match `app: <name>`,
-which only the XNAT pods carry. The upgrade updates them in place and restarts
-nothing. Selectors of your own that target the XNAT pods, such as a pod
-anti-affinity term, should add `app` too.
+They now also match `app: <name>`, which only the XNAT pods carry; the upgrade
+restarts nothing. Add `app` to your own selectors for the XNAT pods, such as a
+pod anti-affinity term.
 
 ### Redis removed, Postfix relay and PostgreSQL updated
 

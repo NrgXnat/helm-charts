@@ -319,9 +319,6 @@ nodeName:
 
 tolerations: []
 
-# A pod (anti-)affinity term that targets the XNAT pods should match
-# app.kubernetes.io/name, app.kubernetes.io/instance and app. The first two
-# alone also match the mailpit sink's pods.
 affinity: {}
 
 

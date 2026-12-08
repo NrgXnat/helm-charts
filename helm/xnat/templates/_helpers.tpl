@@ -61,9 +61,8 @@ app: {{ include "xnat.name" . }}
 {{- end }}
 
 {{/*
-XNAT pod selector labels, for Services and the PDB. selectorLabels alone also
-match the mailpit sink's pods, which carry them in their immutable Deployment
-selector; only the StatefulSet's pods have `app`.
+XNAT pod selector labels. selectorLabels alone also match the mailpit pods;
+only the StatefulSet's pods have `app`.
 */}}
 {{- define "xnat.podSelectorLabels" -}}
 {{ include "xnat.selectorLabels" . }}
