@@ -165,6 +165,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Upgrade notes
 
+### The default image is XNAT 1.10.3
+
+The default image moves from `ghcr.io/nrgxnat/xnat:1.10.2.1` to
+`ghcr.io/nrgxnat/xnat:1.10.3`, a security and bug fix release. A release that
+uses the default moves to 1.10.3 on its next `helm upgrade`. A release that sets
+`image.tag` keeps its image: if it pins an earlier 1.10 release, move the pin to
+`1.10.3`. To stay on XNAT 1.9, pin `ghcr.io/nrgxnat/xnat-web:1.9.3.10`, as shown
+under 5.0 below.
+
 ### Services and the PDB no longer select the mailpit sink
 
 They now also match `app: <name>`, which only the XNAT pods carry; the upgrade
@@ -193,7 +202,7 @@ To stay on 1.9, pin the 1.9 hotfix image:
 ```yaml
 image:
   repository: ghcr.io/nrgxnat/xnat-web
-  tag: "1.9.3.9"
+  tag: "1.9.3.10"
 ```
 
 ### Startup and readiness now require an HTTP response
